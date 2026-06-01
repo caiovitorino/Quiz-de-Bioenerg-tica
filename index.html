@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Bioenergética Universitária</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="logo">
+       <img src="https://sinaprobahia.com.br/wp-content/uploads/2019/09/Unijorge.png" alt="logo"> 
+    </div>
+    <div class="container">
+        <div id="start-screen" class="card">
+            <h1>Bioenergética</h1>
+           
+            <p class="description">
+                Teste seus conhecimentos em termodinâmica biológica, metabolismo celular, 
+                cadeia transportadora de elétrons e regulação energética avançada. O nível de dificuldade aumenta a cada pergunta!
+            </p>
+            <button id="start-btn" class="btn">Iniciar Quiz</button>
+        </div>
+
+        <div id="quiz-screen" class="card hidden">
+            <div class="quiz-header">
+                <span id="progress">Pergunta 1 de 15</span>
+                <span id="score-display">Pontos: 0</span>
+            </div>
+            
+            <div id="question-container">
+                <h2 id="question-text">Texto da Pergunta aqui...</h2>
+                <div id="options-container" class="options-grid">
+                    </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn hidden">Próxima Pergunta</button>
+            </div>
+        </div>
+
+        <div id="end-screen" class="card hidden">
+            <h2>Quiz Concluído!</h2>
+            <div class="results-container">
+                <div class="result-box">
+                    <span class="result-label">Pontuação Final</span>
+                    <span id="final-score" class="result-value">0</span>
+                </div>
+                <div class="result-details">
+                    <p>Acertos: <strong id="total-correct" class="text-success">0</strong></p>
+                    <p>Erros: <strong id="total-wrong" class="text-danger">0</strong></p>
+                </div>
+            </div>
+            <p id="performance-message">Mensagem de feedback baseada no desempenho.</p>
+            <button id="restart-btn" class="btn">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <div class="credits">
+        <h3>Desenvolvido por</h3>
+        <ul>
+            <li>Daniel Marcio Da Cruz</li>
+            <li>Bianca Lima Dos Santos</li>
+            <li>Bianca Evelyn Monteiro Lopes</li>
+            <li>Larissa Pinheiro Piana</li>
+            <li>Lara Camilly Gama Alves Ferreira</li>
+            <small>Dev: Caio De Souza Vitorino</small>
+        </ul>
+    </div>
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

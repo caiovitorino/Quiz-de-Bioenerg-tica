@@ -1,0 +1,358 @@
+.logo {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 100%;
+    height: auto;
+    z-index: 1000;
+}
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    --card-bg: rgba(255, 255, 255, 0.07);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary-color: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --success-color: #22c55e;
+    --danger-color: #ef4444;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: var(--font-family);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Container Principal */
+.container {
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Card Base com Efeito Glassmorphism */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Tela Inicial */
+h1 {
+    font-size: 2.8rem;
+    text-align: center;
+    background: linear-gradient(to right, #38bdf8, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.description {
+    text-align: center;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+/* Botões */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px 28px;
+    background: var(--primary-color);
+    color: #0f2027;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Tela do Quiz */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+#question-text {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Grid de Alternativas */
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.option-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-color);
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.option-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-color);
+    padding-left: 25px;
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+}
+
+/* Feedbacks Visuais de Resposta */
+.option-btn.correct-blink {
+    background: rgba(34, 197, 94, 0.2) !important;
+    border-color: var(--success-color) !important;
+    color: #6ee7b7 !important;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+    font-weight: 600;
+}
+
+.option-btn.wrong-blink {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: var(--danger-color) !important;
+    color: #fca5a5 !important;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+.quiz-footer {
+    min-height: 50px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Tela Final */
+.results-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 30px 0;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.result-box {
+    text-align: center;
+}
+
+.result-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.result-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.result-details {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+.credits li {
+    opacity: 0;
+    animation: aparecer 1s forwards;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.credits li:nth-child(1) { animation-delay: 0.5s; }
+.credits li:nth-child(2) { animation-delay: 1s; }
+.credits li:nth-child(3) { animation-delay: 1.5s; }
+.credits li:nth-child(4) { animation-delay: 2s; }
+.credits li:nth-child(5) { animation-delay: 2.5s; }
+.credits li:nth-child(6) { animation-delay: 3s; }
+
+
+
+.credits {
+    position: fixed;
+    bottom: 20px;          
+    right: 20px;           
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(10px);           
+    -webkit-backdrop-filter: blur(10px);   
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 12px;   
+    padding: 15px 20px;    
+    color: #ffffff;        
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); 
+    font-family: sans-serif;
+    z-index: 1000;         
+    max-width: 250px;      
+}
+
+
+.credits small {
+    display: block;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 8px;
+    color: #38bdf8;       
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .credits {
+        position: static;  
+        margin: 20px auto; 
+        max-width: 90%;   
+    }
+}
+
+/* ==========================================================
+   MEDIA QUERIES ATUALIZADAS E CORRIGIDAS
+   ========================================================== */
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px; /* Reduzi um pouco para dar mais espaço de tela */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start; /* Alinha o conteúdo no topo para permitir scroll */
+        align-items: center;
+        overflow-y: auto; /* Garante que o usuário consiga rolar a página para baixo */
+    }
+
+    /* Ajuste da Logo para não quebrar o topo */
+    .logo {
+        position: relative; /* Mudado de static para relative para melhor controle de fluxo */
+        top: 0;
+        right: 0;
+        margin: 15px auto;
+        display: block;
+        max-width: 100px; /* Diminuído para se adequar a telas pequenas */
+        width: auto;
+        height: auto;
+    }
+
+    /* Correção Crítica do Card (Evita cortar nas laterais) */
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 5px; /* Margem de segurança nas bordas */
+    }
+
+    .card {
+        padding: 25px 20px; /* Espaçamento interno equilibrado */
+        border-radius: 12px;
+        width: 100%;
+        box-sizing: border-box; /* Garante que o padding não aumente o tamanho do card */
+    }
+
+    /* Título menor para caber em uma linha ou quebrar bonito */
+    h1 {
+        font-size: 1.8rem !important;
+        line-height: 1.2;
+    }
+
+    .results-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .credits {
+        position: relative;  
+        bottom: 0;
+        right: 0;
+        margin: 30px auto 10px auto; 
+        width: 100%;
+        max-width: 280px;   
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 20px 15px; /* Ainda mais compacto para celulares bem pequenos */
+    }
+
+    #question-text {
+        font-size: 1.1rem;
+    }
+
+    .option-btn {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+    
+    /* Desativa a animação de empurrar para o lado no mobile para evitar bugs visuais */
+    .option-btn:hover:not(:disabled) {
+        padding-left: 14px; 
+    }
+} 
